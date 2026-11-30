@@ -55,7 +55,7 @@ describe("declared Node range", () => {
 describe("conversation", () => {
   it("asks for the project, runs a deeper analysis, then writes the report", async () => {
     const dir = fixture();
-    const out = await chat([dir, "s", "2", "3", "6"]);
+    const out = await chat([dir, "1", "s", "2", "3", "6"]);
     expect(out).toContain("¿Dónde está el proyecto?");
     expect(out).toContain("hace 982 días");
     expect(out).toContain("Node 12 y aquí tienes Node 24");
@@ -72,7 +72,7 @@ describe("conversation", () => {
   it("records what the owner remembers as memory, with the mode they chose", async () => {
     const dir = fixture();
     const out = await chat([
-      dir, "s", "1", "Registro de gastos", "Guarda montos en centavos", "Node 12 quedó viejo", "Que el total salga bien", "3", "6",
+      dir, "1", "s", "1", "Registro de gastos", "Guarda montos en centavos", "Node 12 quedó viejo", "Que el total salga bien", "3", "6",
     ]);
     const saved = JSON.parse(readFileSync(join(dir, ".lazarus", "interview.json"), "utf8"));
     expect(saved.mode).toBe("resurrection");
@@ -83,14 +83,14 @@ describe("conversation", () => {
 
   it("lets the owner skip every question", async () => {
     const dir = fixture();
-    const out = await chat([dir, "s", "1", "saltar", "saltar", "saltar", "saltar", "saltar", "6"]);
+    const out = await chat([dir, "1", "s", "1", "saltar", "saltar", "saltar", "saltar", "saltar", "6"]);
     expect(out).toContain("Sin problema");
     expect(existsSync(join(dir, ".lazarus", "interview.json"))).toBe(false);
   }, 60000);
 
   it("saves nothing when the owner says no, and asks again before any later write", async () => {
     const dir = fixture();
-    const out = await chat([dir, "n", "3", "3", "n", "6"]);
+    const out = await chat([dir, "1", "n", "3", "3", "n", "6"]);
     expect(existsSync(join(dir, ".lazarus"))).toBe(false);
     expect(out.match(/no guardo nada/g)?.length).toBe(2);
     expect(out).toContain("Para esto necesito guardar");
@@ -98,31 +98,31 @@ describe("conversation", () => {
 
   it("offers the repo root when the folder is inside a project", async () => {
     const dir = fixture();
-    const out = await chat([join(dir, "src"), "s", "n", "3", "6"]);
+    const out = await chat([join(dir, "src"), "s", "1", "n", "3", "6"]);
     expect(out).toContain("dentro del proyecto");
     expect(out).toContain("hace 982 días");
   }, 60000);
 
   it("uses the folder of a file", async () => {
     const dir = fixture();
-    const out = await chat([join(dir, "README.md"), "n", "3", "6"]);
+    const out = await chat([join(dir, "README.md"), "1", "n", "3", "6"]);
     expect(out).toContain("Me diste un archivo");
     expect(out).toContain("hace 982 días");
   }, 60000);
 
   it("installs the Kiro kit only after permission", async () => {
     const dir = fixture();
-    const out = await chat([dir, "n", "3", "4", "s", "6"]);
+    const out = await chat([dir, "1", "n", "3", "4", "s", "6"]);
     expect(existsSync(join(dir, ".kiro", "agents", "lazaro.json"))).toBe(true);
     expect(out).toContain("habla con el agente 'lazaro'");
     const dir2 = fixture();
-    await chat([dir2, "n", "3", "4", "n", "6"]);
+    await chat([dir2, "1", "n", "3", "4", "n", "6"]);
     expect(existsSync(join(dir2, ".kiro"))).toBe(false);
   }, 90000);
 
   it("can move on to another project", async () => {
     const a = fixture(), b = fixture();
-    const out = await chat([a, "n", "3", "5", b, "n", "3", "6"]);
+    const out = await chat([a, "1", "n", "3", "5", b, "1", "n", "3", "6"]);
     expect(out.match(/Esto vi:/g)?.length).toBe(2);
   }, 90000);
 
@@ -166,11 +166,11 @@ describe("conversation", () => {
     expect(no).toContain("¿Lo descargo?");
     expect(calls.length).toBe(0);
 
-    const yes = await chat(["https://github.com/acme/gastos-app", "s", "n", "3", "6"], { cacheDir: cache }, { clone });
+    const yes = await chat(["https://github.com/acme/gastos-app", "s", "1", "n", "3", "6"], { cacheDir: cache }, { clone });
     expect(calls).toEqual(["https://github.com/acme/gastos-app"]);
     expect(yes).toContain("hace 982 días");
 
-    const again = await chat(["github.com/acme/gastos-app", "n", "3", "6"], { cacheDir: cache }, { clone });
+    const again = await chat(["github.com/acme/gastos-app", "1", "n", "3", "6"], { cacheDir: cache }, { clone });
     expect(again).toContain("Ya lo había descargado");
     expect(calls.length).toBe(1);
   }, 90000);

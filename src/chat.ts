@@ -8,6 +8,7 @@ import { writeAtomic, type Casefile } from "./casefile.js";
 import { tryGit } from "./git.js";
 import { init } from "./init.js";
 import { findKiroCli, launchKiro } from "./kiro-handoff.js";
+import { buildBrief, writeSession, type HandoffKind } from "./session.js";
 import { tr, type Key, type Lang } from "./i18n.js";
 import { branches } from "./mcp-tools.js";
 import { parseInterview, type Interview } from "./profiles.js";
@@ -31,7 +32,7 @@ export interface ChatDeps {
   home?: string;
   nodeMajor?: number;
   /** Opens the lazaro agent and returns Kiro's exit code. Tests replace it. */
-  kiro?: { find: () => string | null; launch: (kiroPath: string, root: string) => number };
+  kiro?: { find: () => string | null; launch: (kiroPath: string, root: string, brief?: string) => number };
 }
 
 class Quit extends Error {}
@@ -167,8 +168,11 @@ export async function runChat(io: Io, opts: ChatOptions = {}, deps: ChatDeps = {
 
   async function session(root: string): Promise<Action> {
     const notes = join(root, ".lazarus");
-    let canWrite = await yn("writeAsk", { dir: notes }, false);
-    if (!canWrite) say("noWrite");
+    say("modeAsk");
+    const how = (await choice(["", "1", "2"])) === "2" ? "deep" : "basic";
+    // The deep path goes straight to Kiro, so it does not stop to ask about notes first.
+    let canWrite = how === "deep" ? false : await yn("writeAsk", { dir: notes }, false);
+    if (!canWrite && how === "basic") say("noWrite");
     const ensureWrite = async () => {
       if (!canWrite) {
         canWrite = await yn("writeAskAgain", { dir: notes }, false);
@@ -187,12 +191,15 @@ export async function runChat(io: Io, opts: ChatOptions = {}, deps: ChatDeps = {
     }
     if (canWrite) writeAtomic(join(notes, "casefile.json"), JSON.stringify(cf, null, 2) + "\n");
 
-    say("s_header");
-    if (cf.activity.lastCommit && cf.activity.daysInactive !== null)
-      say("s_last", { date: cf.activity.lastCommit.slice(0, 10), days: cf.activity.daysInactive });
-    else say("s_nohist");
-    say("s_files", { n: cf.coverage.scannedFiles, total: cf.coverage.trackedPaths, commits: cf.coverage.commits });
-    if (cf.promises.length) say("s_promises", { n: cf.promises.length });
+    const showHeader = () => {
+      say("s_header");
+      if (cf.activity.lastCommit && cf.activity.daysInactive !== null)
+        say("s_last", { date: cf.activity.lastCommit.slice(0, 10), days: cf.activity.daysInactive });
+      else say("s_nohist");
+      say("s_files", { n: cf.coverage.scannedFiles, total: cf.coverage.trackedPaths, commits: cf.coverage.commits });
+      if (cf.promises.length) say("s_promises", { n: cf.promises.length });
+    };
+    if (how === "basic") showHeader();
 
     let interview: Interview | null = null;
 
@@ -235,31 +242,54 @@ export async function runChat(io: Io, opts: ChatOptions = {}, deps: ChatDeps = {
       say("reportSaved", { path });
     };
 
-    const kit = async () => {
+    const kit = async (quiet = false) => {
       if (!(await yn("initAsk", { root }, false))) return;
       const r = init(root);
       say("initDone", { made: r.created.length, skipped: r.skipped.length });
-      say("initNext", { root });
+      if (!quiet) say("initNext", { root });
     };
 
-    const handoff = async () => {
+    /** Open the lazaro agent here, with what is already known so it asks nothing twice. Returns true if Kiro ran. */
+    const handoff = async (kind: HandoffKind): Promise<boolean> => {
       const kiroPath = kiro.find();
-      if (!kiroPath) { say("handoffNoCli"); return; }
+      if (!kiroPath) { say("handoffNoCli"); return false; }
       const agent = join(root, ".kiro", "agents", "lazaro.json");
-      if (!existsSync(agent)) await kit();
-      if (!existsSync(agent)) return;
-      if (!(await yn("handoffAsk", { root }, false))) return;
+      if (!existsSync(agent)) await kit(true);
+      if (!existsSync(agent)) return false;
+      if (!(await yn("handoffAsk", { root }, false))) return false;
+      const lines: string[] = [];
+      let base: number | undefined;
+      if (kind === "continue") {
+        for (const f of analyze(cf, branches(root), nodeMajor).slice(0, 8)) lines.push(tr(lang, `f_${f.id}` as Key, f.vars));
+        base = score(toScoreInput(cf)).base;
+      }
+      if (canWrite && kind === "continue") writeSession(notes, { lang, recordedAt: clock.toISOString(), interview, clues: lines });
+      const brief = buildBrief({
+        lang, root, kind,
+        scan: { lastCommit: cf.activity.lastCommit, daysInactive: cf.activity.daysInactive, scanned: cf.coverage.scannedFiles, total: cf.coverage.trackedPaths, commits: cf.coverage.commits },
+        clues: lines, health: base, interview,
+      });
       try {
-        say("handoffBack", { code: kiro.launch(kiroPath, root) });
+        say("handoffBack", { code: kiro.launch(kiroPath, root, brief) });
+        return true;
       } catch (e) {
         say("handoffFail", { err: errText(e) });
+        return false;
       }
     };
 
-    say("askRemember");
-    const first = await choice(["1", "2", "3"]);
-    if (first === "1") await remember();
-    else if (first === "2") deep();
+    // Deep path: Kiro starts first and does the interview. If it cannot start, fall back to the basic path.
+    let launched = false;
+    if (how === "deep") {
+      launched = await handoff("deep");
+      if (!launched) showHeader();
+    }
+    if (!launched) {
+      say("askRemember");
+      const first = await choice(["1", "2", "3"]);
+      if (first === "1") await remember();
+      else if (first === "2") deep();
+    }
 
     for (;;) {
       say("menu");
@@ -269,7 +299,7 @@ export async function runChat(io: Io, opts: ChatOptions = {}, deps: ChatDeps = {
       else if (c === "3") await report();
       else if (c === "4") await kit();
       else if (c === "5") return "again";
-      else if (c === "7") await handoff();
+      else if (c === "7") await handoff("continue");
       else throw new Quit();
     }
   }

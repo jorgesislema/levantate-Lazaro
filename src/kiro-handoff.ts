@@ -22,8 +22,9 @@ export function findKiroCli(
 }
 
 /** Open the lazaro agent in this same terminal, inside the project folder. Returns the exit code. */
-export function launchKiro(kiroPath: string, root: string): number {
-  const r = spawnSync(kiroPath, ["chat", "--agent", "lazaro"], { cwd: root, stdio: "inherit" });
+export function launchKiro(kiroPath: string, root: string, brief?: string): number {
+  const args = ["chat", "--agent", "lazaro", ...(brief ? [brief] : [])];
+  const r = spawnSync(kiroPath, args, { cwd: root, stdio: "inherit" });
   if (r.error) throw r.error;
   return r.status ?? 1;
 }

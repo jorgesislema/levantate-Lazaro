@@ -145,9 +145,13 @@ const M = {
     es: "Siguiente paso: abre {root} en Kiro y habla con el agente 'lazaro'.",
     en: "Next step: open {root} in Kiro and talk to the 'lazaro' agent.",
   },
+  modeAsk: {
+    es: "¿Cómo quieres que revise el proyecto?\n  1) Análisis básico, aquí mismo, sin IA y sin costo (Enter)\n  2) Análisis profundo con Kiro y sus agentes (usa internet y créditos)\nPuedes pasar a Kiro más tarde desde el menú.",
+    en: "How should I look at the project?\n  1) Basic analysis, right here, no AI and no cost (Enter)\n  2) Deep analysis with Kiro and its agents (uses internet and credits)\nYou can move to Kiro later from the menu.",
+  },
   handoffAsk: {
-    es: "Voy a abrir al agente 'lazaro' de Kiro en esta ventana, dentro de {root}. Necesita internet y gasta créditos de Kiro. Al salir de Kiro vuelves aquí. ¿Sigo? (s/n)",
-    en: "I'll open the Kiro 'lazaro' agent in this window, inside {root}. It needs internet and spends Kiro credits. When you leave Kiro you come back here. Continue? (y/n)",
+    es: "Voy a abrir al agente 'lazaro' de Kiro en esta ventana, dentro de {root}. Necesita internet y gasta créditos de Kiro. Le paso lo que ya sé para que no repita preguntas. Al salir de Kiro vuelves aquí. ¿Sigo? (s/n)",
+    en: "I'll open the Kiro 'lazaro' agent in this window, inside {root}. It needs internet and spends Kiro credits. I pass it what I already know so it does not repeat questions. When you leave Kiro you come back here. Continue? (y/n)",
   },
   handoffNoCli: {
     es: "No encuentro 'kiro-cli'. Instálalo con: irm 'https://cli.kiro.dev/install.ps1' | iex  (en Windows). Luego abre una terminal nueva y corre levantate otra vez.",

@@ -41,7 +41,7 @@ describe("option 7: continue with Lázaro here", () => {
   it("asks permission, then opens the agent inside the project", async () => {
     const dir = fixture();
     const calls: string[] = [];
-    const out = await chat([dir, "s", "3", "7", "s", "s", "6"], {
+    const out = await chat([dir, "1", "s", "3", "7", "s", "s", "6"], {
       kiro: { find: () => "kiro-cli", launch: (p, root) => { calls.push(root); return 0; } },
     });
     expect(out).toContain("gasta créditos");
@@ -53,7 +53,7 @@ describe("option 7: continue with Lázaro here", () => {
   it("does not open Kiro when the owner says no", async () => {
     const dir = fixture();
     const calls: string[] = [];
-    await chat([dir, "s", "3", "7", "s", "n", "6"], {
+    await chat([dir, "1", "s", "3", "7", "s", "n", "6"], {
       kiro: { find: () => "kiro-cli", launch: (p, root) => { calls.push(root); return 0; } },
     });
     expect(calls).toEqual([]);
@@ -61,7 +61,52 @@ describe("option 7: continue with Lázaro here", () => {
 
   it("explains how to install kiro-cli when it is missing", async () => {
     const dir = fixture();
-    const out = await chat([dir, "s", "3", "7", "6"], { kiro: { find: () => null, launch: () => 0 } });
+    const out = await chat([dir, "1", "s", "3", "7", "6"], { kiro: { find: () => null, launch: () => 0 } });
     expect(out).toContain("No encuentro 'kiro-cli'");
+  }, 60000);
+});
+
+describe("hybrid flow: basic here, deep with Kiro", () => {
+  const spy = () => {
+    const briefs: string[] = [];
+    return { briefs, kiro: { find: () => "kiro-cli", launch: (_p: string, _r: string, brief?: string) => { briefs.push(brief ?? ""); return 0; } } };
+  };
+
+  it("goes straight to Kiro on the deep choice, with no local questions first", async () => {
+    const dir = fixture();
+    const s = spy();
+    const out = await chat([dir, "2", "s", "s", "6"], { kiro: s.kiro });
+    expect(s.briefs).toHaveLength(1);
+    expect(s.briefs[0]).toContain("deep analysis");
+    expect(s.briefs[0]).toContain("Reply in Spanish");
+    expect(s.briefs[0]).toContain("has not answered the interview yet");
+    expect(out).not.toContain("Esto vi");
+    expect(out).not.toContain("Te hago 5 preguntas");
+  }, 60000);
+
+  it("passes the owner's answers, marked as memory, when moving to Kiro later", async () => {
+    const dir = fixture();
+    const s = spy();
+    await chat([dir, "1", "s", "1", "Registro de gastos", "Guarda montos", "Node 12 quedo viejo", "Que el total salga bien", "3", "7", "s", "s", "6"], { kiro: s.kiro });
+    expect(s.briefs[0]).toContain("Registro de gastos");
+    expect(s.briefs[0]).toContain("not verified fact");
+    expect(s.briefs[0]).toContain("do not repeat any question");
+    expect(s.briefs[0]).not.toContain("has not answered");
+    expect(existsSync(join(dir, ".lazarus", "session.json"))).toBe(true);
+  }, 60000);
+
+  it("falls back to the basic analysis when Kiro cannot start", async () => {
+    const dir = fixture();
+    const out = await chat([dir, "2", "3", "6"], { kiro: { find: () => null, launch: () => 0 } });
+    expect(out).toContain("No encuentro 'kiro-cli'");
+    expect(out).toContain("Esto vi");
+  }, 60000);
+
+  it("treats Enter as the free basic analysis", async () => {
+    const dir = fixture();
+    const s = spy();
+    const out = await chat([dir, "", "n", "3", "6"], { kiro: s.kiro });
+    expect(s.briefs).toHaveLength(0);
+    expect(out).toContain("Esto vi");
   }, 60000);
 });
