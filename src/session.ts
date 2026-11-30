@@ -44,9 +44,12 @@ export function buildBrief(b: BriefInput): string {
     LABELS.forEach((label, i) => { if (iv.answers[i]) L.push(`- ${label}: ${clean(iv.answers[i])}`); });
     L.push(`- chosen mode: ${iv.mode}; scope: ${iv.scope}`);
   } else {
-    L.push("The owner has not answered the interview yet. Ask it once: at most five questions in one turn.");
+    L.push("The owner has not answered the interview yet. Ask it as a conversation: ONE question per turn, wait for the answer, react in a few words, then ask the next. Never paste a list. Five questions at most.");
   }
-  L.push("Now: say where we are, then start the autopsy with forense. Ask only what is still missing. Ask permission before any edit.");
+  L.push(
+    "Now: say where we are, then start the autopsy with forense. Ask only what is still missing, one question per turn. Ask permission before any edit.",
+    "After your summary, ask whether the owner wants the list of prompts needed to make the program work. If yes, arquitecto writes .lazarus/prompts.md. The owner reads and approves them. Then the owner chooses: Kiro runs them (obrero, then verificador) or the owner uses another AI.",
+  );
   return L.join("\n");
 }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runChat, type ChatDeps } from "../src/chat.js";
@@ -66,6 +66,21 @@ describe("option 7: continue with Lázaro here", () => {
   }, 60000);
 });
 
+describe("kit rules for the conversation", () => {
+  const read = (...p: string[]) => readFileSync(join(process.cwd(), ...p), "utf8");
+  it("asks one question per turn and keeps the owner in charge of the prompt list", () => {
+    const voice = read("kit", ".kiro", "steering", "lazaro-voice.md");
+    expect(voice).toContain("ONE question per turn");
+    expect(voice).not.toContain("Ask all questions in one turn");
+    expect(voice).toContain("Never mark a prompt approved yourself");
+  });
+  it("lets arquitecto write only specs and the prompt list", () => {
+    const a = JSON.parse(read("kit", ".kiro", "agents", "arquitecto.json")) as { prompt: string; toolsSettings: { fs_write: { allowedPaths: string[] } } };
+    expect(a.toolsSettings.fs_write.allowedPaths).toEqual([".kiro/specs/**", ".lazarus/prompts.md"]);
+    expect(a.prompt).toContain("only the owner approves");
+  });
+});
+
 describe("hybrid flow: basic here, deep with Kiro", () => {
   const spy = () => {
     const briefs: string[] = [];
@@ -80,6 +95,8 @@ describe("hybrid flow: basic here, deep with Kiro", () => {
     expect(s.briefs[0]).toContain("deep analysis");
     expect(s.briefs[0]).toContain("Reply in Spanish");
     expect(s.briefs[0]).toContain("has not answered the interview yet");
+    expect(s.briefs[0]).toContain("ONE question per turn");
+    expect(s.briefs[0]).toContain(".lazarus/prompts.md");
     expect(out).not.toContain("Esto vi");
     expect(out).not.toContain("Te hago 5 preguntas");
   }, 60000);
