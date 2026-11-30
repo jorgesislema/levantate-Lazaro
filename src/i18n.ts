@@ -131,8 +131,8 @@ const M = {
     en: "My code finds this with simple rules. It tells you where to look, not what happened.",
   },
   menu: {
-    es: "¿Qué hacemos ahora?\n  1) Análisis más profundo (pistas)\n  2) Contarte lo que recuerdo (o cambiarlo)\n  3) Crear el informe (página web)\n  4) Preparar el proyecto para Kiro\n  5) Probar con otro proyecto\n  6) Salir",
-    en: "What now?\n  1) Deeper analysis (clues)\n  2) Tell you what I remember (or change it)\n  3) Create the report (web page)\n  4) Prepare the project for Kiro\n  5) Try another project\n  6) Exit",
+    es: "¿Qué hacemos ahora?\n  1) Análisis más profundo (pistas)\n  2) Contarte lo que recuerdo (o cambiarlo)\n  3) Crear el informe (página web)\n  4) Preparar el proyecto para Kiro\n  5) Probar con otro proyecto\n  6) Salir\n  7) Seguir con Lázaro aquí (usa Kiro, gasta créditos)",
+    en: "What now?\n  1) Deeper analysis (clues)\n  2) Tell you what I remember (or change it)\n  3) Create the report (web page)\n  4) Prepare the project for Kiro\n  5) Try another project\n  6) Exit\n  7) Continue with Lázaro here (uses Kiro, spends credits)",
   },
   invalid: { es: "No entendí. Escribe uno de los números.", en: "I didn't get that. Type one of the numbers." },
   reportSaved: { es: "Informe listo: {path}\nÁbrelo con doble clic.", en: "Report ready: {path}\nOpen it with a double click." },
@@ -145,6 +145,16 @@ const M = {
     es: "Siguiente paso: abre {root} en Kiro y habla con el agente 'lazaro'.",
     en: "Next step: open {root} in Kiro and talk to the 'lazaro' agent.",
   },
+  handoffAsk: {
+    es: "Voy a abrir al agente 'lazaro' de Kiro en esta ventana, dentro de {root}. Necesita internet y gasta créditos de Kiro. Al salir de Kiro vuelves aquí. ¿Sigo? (s/n)",
+    en: "I'll open the Kiro 'lazaro' agent in this window, inside {root}. It needs internet and spends Kiro credits. When you leave Kiro you come back here. Continue? (y/n)",
+  },
+  handoffNoCli: {
+    es: "No encuentro 'kiro-cli'. Instálalo con: irm 'https://cli.kiro.dev/install.ps1' | iex  (en Windows). Luego abre una terminal nueva y corre levantate otra vez.",
+    en: "I can't find 'kiro-cli'. Install it from https://kiro.dev/cli, then open a new terminal and run levantate again.",
+  },
+  handoffFail: { es: "No pude abrir Kiro: {err}", en: "I could not open Kiro: {err}" },
+  handoffBack: { es: "Volviste de Kiro (código {code}).", en: "You are back from Kiro (code {code})." },
   bye: { es: "Hasta luego. Cuando quieras, corre levantate otra vez.", en: "See you. Run levantate again whenever you want." },
 } satisfies Record<string, Record<Lang, string>>;
 

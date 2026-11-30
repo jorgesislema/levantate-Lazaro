@@ -9,7 +9,7 @@ Every developer has a repo they abandoned. Time, money or knowledge ran out. Lá
 ## Just talk to it
 
 ```bash
-npm run chat          # from a source checkout
+npm run chat          # from a source checkout (menu option 7 opens the Kiro agent here; needs kiro-cli, internet and credits)
 levantate             # after `npm link` or from the release (node dist/levantate.mjs)
 ```
 

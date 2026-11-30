@@ -7,6 +7,7 @@ import { analyze } from "./analysis.js";
 import { writeAtomic, type Casefile } from "./casefile.js";
 import { tryGit } from "./git.js";
 import { init } from "./init.js";
+import { findKiroCli, launchKiro } from "./kiro-handoff.js";
 import { tr, type Key, type Lang } from "./i18n.js";
 import { branches } from "./mcp-tools.js";
 import { parseInterview, type Interview } from "./profiles.js";
@@ -29,6 +30,8 @@ export interface ChatDeps {
   clone?: (url: string, dest: string) => void;
   home?: string;
   nodeMajor?: number;
+  /** Opens the lazaro agent and returns Kiro's exit code. Tests replace it. */
+  kiro?: { find: () => string | null; launch: (kiroPath: string, root: string) => number };
 }
 
 class Quit extends Error {}
@@ -77,6 +80,7 @@ export async function runChat(io: Io, opts: ChatOptions = {}, deps: ChatDeps = {
   const nodeMajor = deps.nodeMajor ?? Number(process.versions.node.split(".")[0]);
   const cache = opts.cacheDir ?? join(home, ".levantate", "repos");
   const clone = deps.clone ?? defaultClone;
+  const kiro = deps.kiro ?? { find: () => findKiroCli(), launch: launchKiro };
   let lang: Lang = opts.lang ?? "es";
 
   const say = (k: Key, v?: Record<string, string | number>) => io.say(tr(lang, k, v));
@@ -238,6 +242,20 @@ export async function runChat(io: Io, opts: ChatOptions = {}, deps: ChatDeps = {
       say("initNext", { root });
     };
 
+    const handoff = async () => {
+      const kiroPath = kiro.find();
+      if (!kiroPath) { say("handoffNoCli"); return; }
+      const agent = join(root, ".kiro", "agents", "lazaro.json");
+      if (!existsSync(agent)) await kit();
+      if (!existsSync(agent)) return;
+      if (!(await yn("handoffAsk", { root }, false))) return;
+      try {
+        say("handoffBack", { code: kiro.launch(kiroPath, root) });
+      } catch (e) {
+        say("handoffFail", { err: errText(e) });
+      }
+    };
+
     say("askRemember");
     const first = await choice(["1", "2", "3"]);
     if (first === "1") await remember();
@@ -245,12 +263,13 @@ export async function runChat(io: Io, opts: ChatOptions = {}, deps: ChatDeps = {
 
     for (;;) {
       say("menu");
-      const c = await choice(["1", "2", "3", "4", "5", "6"]);
+      const c = await choice(["1", "2", "3", "4", "5", "6", "7"]);
       if (c === "1") deep();
       else if (c === "2") await remember();
       else if (c === "3") await report();
       else if (c === "4") await kit();
       else if (c === "5") return "again";
+      else if (c === "7") await handoff();
       else throw new Quit();
     }
   }
