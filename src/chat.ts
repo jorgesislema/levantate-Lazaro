@@ -15,6 +15,7 @@ import { scan } from "./scan.js";
 import { score } from "./score.js";
 import { toScoreInput } from "./diagnosis.js";
 import { shareable } from "./text.js";
+import { playSplash } from "./splash.js";
 
 export type { Lang } from "./i18n.js";
 
@@ -289,8 +290,9 @@ export function stdioIo(): Io & { close(): void } {
   };
 }
 
-export async function startChat(opts: { lang?: string; cache?: string } = {}): Promise<void> {
+export async function startChat(opts: { lang?: string; cache?: string; art?: boolean } = {}): Promise<void> {
   const lang = opts.lang === "es" || opts.lang === "en" ? opts.lang : undefined;
+  if (opts.art !== false) await playSplash();
   const io = stdioIo();
   try {
     await runChat(io, { lang, cacheDir: opts.cache });

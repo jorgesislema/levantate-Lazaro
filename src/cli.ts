@@ -46,7 +46,8 @@ program
   .description("Talk to Lázaro in this terminal. It asks for the project and guides you. (Default when you run levantate alone.)")
   .option("--lang <es|en>", "language of the conversation")
   .option("--cache <dir>", "where downloaded GitHub projects are kept")
-  .action(async (o: { lang?: string; cache?: string }) => {
+  .option("--no-art", "skip the opening animation")
+  .action(async (o: { lang?: string; cache?: string; art?: boolean }) => {
     await startChat(o);
   });
 
