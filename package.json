@@ -16,6 +16,7 @@
                     "check:baseline":  "node fixtures/gastos-app/check/expense-total.mjs",
                     "test":  "vitest run",
                     "demo":  "node dist/cli.js demo --out demo-out",
+    "chat":  "npm run build --silent && node dist/cli.js chat",
                     "smoke":  "npm run build \u0026\u0026 npm run demo",
                     "release":  "node scripts/make-release.mjs",
                     "pretest":  "npm run build"

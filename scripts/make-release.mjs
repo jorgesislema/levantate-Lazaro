@@ -28,7 +28,7 @@ for (const d of ['kit', 'replay', 'fixtures-src']) cpSync(join(root, d), join(ou
 mkdirSync(join(out, 'scripts'));
 cpSync(join(root, 'scripts', 'make-fixtures.mjs'), join(out, 'scripts', 'make-fixtures.mjs'));
 for (const f of ['README.md', 'LICENSE']) cpSync(join(root, f), join(out, f));
-writeFileSync(join(out, 'RUN-DEMO.txt'), `Requirements: Node 24 or newer, Git.\n\n  node dist/levantate.mjs demo --out demo-out\n\nThen open demo-out/report.html in a browser.\nNo network, no API key, no Kiro credits.\n`);
+writeFileSync(join(out, 'RUN-DEMO.txt'), `Requirements: Node 24 or newer, Git.\n\nTalk to Lazaro (it asks for your project):\n\n  node dist/levantate.mjs\n\nOr run the offline demo:\n\n  node dist/levantate.mjs demo --out demo-out\n\nThen open demo-out/report.html in a browser.\nNo network, no API key, no Kiro credits.\n`);
 
 try {
   execFileSync('tar', ['-czf', `${name}.tgz`, name], { cwd: join(root, 'release'), stdio: 'pipe' });

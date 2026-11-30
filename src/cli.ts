@@ -15,6 +15,7 @@ import type { Verification } from "./verify.js";
 import { writeAtomic } from "./casefile.js";
 import { renderReport } from "./report.js";
 import { runDemo } from "./demo.js";
+import { startChat } from "./chat.js";
 import { importRecorded } from "./recorded.js";
 import { exportSummary } from "./summary.js";
 import { review, renderTable, renderReviewHtml } from "./review.js";
@@ -39,6 +40,19 @@ function loadArtifacts(dir: string) {
 
 const program = new Command();
 program.name("levantate").description("Resurrect your dead repos.").version("0.1.0");
+
+program
+  .command("chat")
+  .description("Talk to Lázaro in this terminal. It asks for the project and guides you. (Default when you run levantate alone.)")
+  .option("--lang <es|en>", "language of the conversation")
+  .option("--cache <dir>", "where downloaded GitHub projects are kept")
+  .action(async (o: { lang?: string; cache?: string }) => {
+    await startChat(o);
+  });
+
+program.action(async () => {
+  await startChat();
+});
 
 program
   .command("init")

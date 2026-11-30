@@ -19,6 +19,17 @@ Agents live in `.kiro/agents/`: lazaro, forense, arquitecto, obrero, verificador
 
 ## Kiro powers
 
+## Real run header (fill before you start)
+
+| Field | Value |
+| --- | --- |
+| Date | |
+| Kiro surface (IDE, CLI, Web, Crew) | |
+| Kiro version | |
+| Model shown by Kiro (write "Auto" if it says Auto) | Heredado|
+| Credits shown before starting | 2458.91|
+| Credits shown after finishing | |
+
 ## Measured usage (credits, passes, context bytes)
 
 | Date | Task | Tool | Result |
@@ -27,3 +38,4 @@ Agents live in `.kiro/agents/`: lazaro, forense, arquitecto, obrero, verificador
 | 2026-11-20 | T5 to T7 build | Kiro (this session) | Hooks typecheck-on-edit and lazarus-verify-after-task are written and format-tested. Their trigger inside the Kiro IDE is NOT yet observed. |
 | 2026-11-20 | MCP server lazarus-git | Kiro (this session) | 4 read-only tools, tested with a real MCP client over stdio. Not yet observed running inside the Kiro IDE agent. |
 | 2026-11-20 | Recording support | levantate record, plan bind | Built. No real Kiro session recorded yet; the demo still uses the hand-authored placeholder. |
+| 2026-11-29 | Terminal conversation (levantate chat) | Kiro (this session) | Built and tested with a scripted terminal (17 tests) and a real piped run. Clues come from code rules, not a model. |

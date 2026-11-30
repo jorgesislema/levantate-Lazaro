@@ -6,6 +6,17 @@ Every developer has a repo they abandoned. Time, money or knowledge ran out. Lá
 
 **Kiroween 2026 category:** Resurrection. We revive abandoned code and obsolete tech (the demo brings a Node 12 app back to life on current Node).
 
+## Just talk to it
+
+```bash
+npm run chat          # from a source checkout
+levantate             # after `npm link` or from the release (node dist/levantate.mjs)
+```
+
+Lázaro asks where your project is (a folder, or a GitHub link). It reads the Git history offline and tells you what it saw. Then it asks: do you remember what the project was about, or do you want a deeper analysis? From there you can answer five short questions, get clues about what broke, create the report, or prepare the project for Kiro. It asks before it downloads, before it saves notes, and before it copies the kit. Spanish and English.
+
+The clues come from simple rules in code (no model call). They say where to look, not what happened. The full diagnosis and the repair run in Kiro with the five agents.
+
 ## Try it in one minute (judges)
 
 Needs only **Node 24+** and **Git**. No API key, no Kiro credits, no network.

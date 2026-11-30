@@ -25,12 +25,15 @@ export interface BranchRow { name: string; lastCommit: string; ahead: number }
 
 /** Branches with their last commit date and commits not on the default branch. Unfinished work shows up here. */
 export function branches(root: string): BranchRow[] {
-  const raw = tryGit(root, ["for-each-ref", "--format=%(refname:short)%1f%(committerdate:iso-strict)", "refs/heads"]) ?? "";
+  // Local branches and remote-tracking ones, so a fresh clone still shows unfinished work.
+  const raw = tryGit(root, ["for-each-ref", "--format=%(refname)%1f%(committerdate:iso-strict)", "refs/heads", "refs/remotes"]) ?? "";
   const base = tryGit(root, ["symbolic-ref", "--short", "HEAD"])?.trim() ?? "main";
-  return raw.split("\n").filter(Boolean).map((l) => {
-    const [name = "", lastCommit = ""] = l.split("\x1f");
-    const ahead = name === base ? 0 : Number((tryGit(root, ["rev-list", "--count", `${base}..${name}`]) ?? "0").trim()) || 0;
-    return { name: shareable(name, 80), lastCommit, ahead };
+  return raw.split("\n").filter(Boolean).flatMap((l) => {
+    const [ref = "", lastCommit = ""] = l.split("\x1f");
+    if (/^refs\/remotes\/[^/]+\/HEAD$/.test(ref)) return [];
+    const name = ref.replace(/^refs\/heads\//, "").replace(/^refs\/remotes\//, "");
+    const ahead = name === base ? 0 : Number((tryGit(root, ["rev-list", "--count", `${base}..${ref}`]) ?? "0").trim()) || 0;
+    return [{ name: shareable(name, 80), lastCommit, ahead }];
   });
 }
 
