@@ -87,6 +87,14 @@ export async function playSplash(
   if (!artEnabled(out, env)) return false;
   const color = !env.NO_COLOR;
   const delay = opts.delayMs ?? 320;
+  // The cursor cannot move above the visible window. In a short terminal, redrawing in place
+  // would stack the frames, so show only the final picture instead.
+  const rows = (out as { rows?: number }).rows;
+  const height = frame(STEPS[0]!).length;
+  if (rows !== undefined && rows < height + 4) {
+    out.write(frame(STEPS[STEPS.length - 1]!, color).map((l) => l + "\n").join(""));
+    return true;
+  }
   for (let i = 0; i < STEPS.length; i++) {
     const lines = frame(STEPS[i]!, color);
     if (i > 0) out.write(`\x1b[${lines.length}A`);

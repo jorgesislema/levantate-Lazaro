@@ -15,6 +15,10 @@ const M = {
     es: "Esa carpeta no tiene historial de Git, así que no puedo analizarla. Prueba con otra carpeta.",
     en: "That folder has no Git history, so I can't analyze it. Try another folder.",
   },
+  noOwnGit: {
+    es: "Esa carpeta no tiene su propio historial de Git. Tu carpeta personal sí tiene uno, pero ese no es el proyecto. Por ahora solo leo proyectos que usan Git.",
+    en: "That folder has no Git history of its own. Your home folder has one, but that is not the project. For now I only read projects that use Git.",
+  },
   isHome: {
     es: "Esa es tu carpeta personal, no un proyecto. Dame la carpeta del proyecto.",
     en: "That's your home folder, not a project. Give me the project folder.",

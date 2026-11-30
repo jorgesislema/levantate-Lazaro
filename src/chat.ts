@@ -137,7 +137,12 @@ export async function runChat(io: Io, opts: ChatOptions = {}, deps: ChatDeps = {
     const top = tryGit(p, ["rev-parse", "--show-toplevel"]);
     if (top === null) { say("notGit"); return null; }
     const root = realpathSync(top.trim());
-    if (samePath(root, home)) { say("isHome"); return null; }
+    if (samePath(root, home)) {
+      // Git found the home folder as the root: either the user gave the home folder itself,
+      // or the project has no Git of its own and sits inside a repo that covers the whole home.
+      say(samePath(realpathSync(p), home) ? "isHome" : "noOwnGit");
+      return null;
+    }
     if (!samePath(root, realpathSync(p)) && !(await yn("useRoot", { root }, true))) return null;
     return root;
   }

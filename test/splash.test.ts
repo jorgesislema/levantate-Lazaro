@@ -52,6 +52,23 @@ describe("playSplash", () => {
     expect(artEnabled({ isTTY: true }, {})).toBe(true);
   });
 
+  it("in a short terminal it prints only the final picture, with no cursor moves", async () => {
+    const w: string[] = [];
+    const out = { isTTY: true, rows: 12, write: (s: string) => { w.push(s); return true; } };
+    expect(await playSplash(out, { delayMs: 0, env: { NO_COLOR: "1" } })).toBe(true);
+    const all = w.join("");
+    expect(all).not.toMatch(/\x1b\[\d+A/);
+    expect(all).toContain("Levantate, Lazaro");
+    expect(all.split("Levantate, Lazaro").length - 1).toBe(1);
+  });
+
+  it("in a tall terminal it animates", async () => {
+    const w: string[] = [];
+    const out = { isTTY: true, rows: 40, write: (s: string) => { w.push(s); return true; } };
+    await playSplash(out, { delayMs: 0, env: { NO_COLOR: "1" } });
+    expect(w.join("")).toMatch(/\x1b\[\d+A/);
+  });
+
   it("redraws in place and ends on the final frame", async () => {
     const t = tty();
     expect(await playSplash(t.out, { delayMs: 0, env: { NO_COLOR: "1" } })).toBe(true);

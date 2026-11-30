@@ -131,6 +131,11 @@ describe("conversation", () => {
     const home = await chat([dir, "salir"], {}, { home: dir });
     expect(home).toContain("carpeta personal");
 
+    // A folder without Git of its own, inside a home folder that is itself a repo.
+    const inside = await chat([join(dir, "src"), "salir"], {}, { home: dir });
+    expect(inside).toContain("no tiene su propio historial de Git");
+    expect(inside).not.toContain("Esa es tu carpeta personal");
+
     const empty = join(tmp(), "vacia");
     mkdirSync(empty);
     const saved = process.env.GIT_CEILING_DIRECTORIES;
