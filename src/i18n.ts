@@ -3,7 +3,7 @@ export type Lang = "es" | "en";
 const M = {
   langAsk: { es: "Idioma / Language:  1) Español   2) English", en: "Idioma / Language:  1) Español   2) English" },
   hello: {
-    es: "Hola, soy Lázaro. Te ayudo a revivir un proyecto que dejaste a medias.\nEscribe 'salir' en cualquier momento para irte.",
+    es: "Hola, soy Lázaro. Te ayudo a revivir un proyecto que dejaste a medias.\nEscribe 'exit' en cualquier momento para irte.",
     en: "Hi, I'm Lázaro. I help you revive a project you left unfinished.\nType 'exit' at any time to leave.",
   },
   askWhere: {
