@@ -46,4 +46,20 @@ After the summary of what you understood, ask: "Do you want me to prepare the li
        /::::::::\
 ```
 
+6. If the session ends and some approved prompts are still pending or failed, do NOT show the happy drawing. Say plainly what is left and how to resume, then show this one:
+
+```
+        .=====.
+      .=#######=.
+     =####/ \####=     Almost alive: ___ of ___ prompts done
+     =###  o  ###=
+       /:::::::\
+      /:::::::::\
+     |:::::::::::|
+      \:::::::::/
+        '-----'
+```
+
+Fill in the counts. Write the caption in the owner's language (Spanish: "Casi vivo: X de Y prompts listos"; the happy drawing in Spanish says "Lazaro revivio!"). Never claim the project is alive without a passing check.
+
 Speak simply: the owner may not remember the project.

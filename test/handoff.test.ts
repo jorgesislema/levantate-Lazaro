@@ -99,6 +99,7 @@ describe("hybrid flow: basic here, deep with Kiro", () => {
     expect(s.briefs[0]).toContain(".lazarus/prompts.md");
     expect(s.briefs[0]).toContain("Shall I start working on your project?");
     expect(s.briefs[0]).toContain("scan again");
+    expect(s.briefs[0]).toContain("Almost alive");
     expect(s.briefs[0]).not.toContain("uses another AI");
     expect(out).not.toContain("Esto vi");
     expect(out).not.toContain("Te hago 5 preguntas");
