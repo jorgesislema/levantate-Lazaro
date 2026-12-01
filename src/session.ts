@@ -48,7 +48,8 @@ export function buildBrief(b: BriefInput): string {
   }
   L.push(
     "Now: say where we are, then start the autopsy with forense. Ask only what is still missing, one question per turn. Ask permission before any edit.",
-    "After your summary, ask whether the owner wants the list of prompts needed to make the program work. If yes, arquitecto writes .lazarus/prompts.md. The owner reads and approves them. Then the owner chooses: Kiro runs them (obrero, then verificador) or the owner uses another AI.",
+    "After your summary, ask whether the owner wants the list of prompts needed to make the program work. If yes, arquitecto writes .lazarus/prompts.md. The owner reads and approves them. Do not offer another AI; the work is done with Kiro and its agents.",
+    "Ending, one question per turn: (1) right after the prompt list, ask if the owner wants an easy plain-words summary of each prompt, and if yes give it; (2) ask 'Shall I start working on your project?' and wait; (3) obrero does one approved prompt at a time, verificador checks each; (4) when done, ask whether to scan again and summarize what was done; (5) if yes, scan, summarize with evidence, show the happy 'Lazaro is alive' drawing from the lazaro-voice steering, and say goodbye.",
   );
   return L.join("\n");
 }
