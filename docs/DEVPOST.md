@@ -9,18 +9,18 @@ Resurrection. Bonus: [Startup / Kiro Crew App / Blog / Social, only the ones tha
 Every developer has an abandoned repo. Lack of time, money, knowledge or context kills projects. Reviewers also inherit repos nobody remembers.
 
 ## What it does
-Levántate Lázaro recovers a stalled repo in four moves: scan Git history offline, recover intent from the README and the owner's memory, fix the first blocker inside approved paths, and prove the fix with the same check that failed before. A mentor view compares many projects in one table.
+Levántate Lázaro recovers a stalled repo in four moves: scan Git history offline, recover intent from the README and the owner's memory, fix the first blocker inside approved paths, and prove the fix with the same check that failed before. A mentor view compares many projects in one table. You can just talk to it: `levantate` opens a chat in the terminal (Spanish or English) where you choose a free basic analysis or a deep one with the Kiro agents. Lazaro asks one question at a time, writes a prompt list you approve, explains each prompt in plain words, and only then starts work.
 
 ## How we built it with Kiro
 Answer each topic with what actually happened. Source notes: `docs/KIRO-USAGE.md`.
-- Kiro IDE, CLI, Web, Crew: [which you used and how they differed]
-- Custom agents: five agents in `.kiro/agents/` (guide, forense, arquitecto, obrero, verificador). [Impact on the build]
+- Kiro IDE, CLI, Web, Crew: we built the project in Kiro Crew and run the agents in Kiro CLI 3.7.1, where Lazaro chats in the same terminal as the offline commands. [IDE: yes/no]. Web: not used. Details in `docs/KIRO-USAGE.md`.
+- Custom agents: five agents in `.kiro/agents/` (guide, forense, arquitecto, obrero, verificador). The agent that edits is never the one that verifies. In a real run on a Docker/Mongo repo, prompts 1 to 4 passed and prompt 5 was reported as pending, not faked.
 - Agent hooks: `typecheck-on-edit` and `lazarus-verify-after-task`. [Trigger observed in the IDE? yes/no]
 - Spec-driven development: specs in `.kiro/specs/revival-kit/`, tasks T1-T7. [Spec vs vibe coding: measured difference]
-- Steering: always-on `lazarus.md` and `lazaro-voice.md`, manual phase prompts. [What made the biggest difference]
+- Steering: always-on `lazarus.md` and `lazaro-voice.md`, manual phase prompts. The voice file made the biggest difference: one question per turn, ask before any edit, and never say "alive" without a passing check.
 - MCP: `lazarus-git`, a read-only stdio server with four tools (git_history, branches, last_activity, dependency_health). It takes no path argument, so the Forense agent can read only the repo it was started in. It exposes unfinished branches that file reads alone would miss. [Describe what it changed in the build]
 - Property-based testing: seven score properties (P1-P7) and a seeded fixture property. [Bugs found]
-- Kiro powers: [which, or "not used"]
+- Kiro powers: not used so far.
 
 ## Challenges
 Keeping the verifier independent of the editor. Making claims bound to evidence IDs. Redacting secrets in every output.

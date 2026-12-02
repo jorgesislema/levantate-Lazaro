@@ -1,41 +1,61 @@
 # How we used Kiro
 
-Fill this in daily. Record what Kiro did, with dates.
+Every line below is backed by something observed. A bracket [ ] means "not measured yet": fill it or delete the line before submitting.
 
 ## Kiro IDE, CLI, Web, Crew: how they differed
 
+| Surface | What we did there | Observed |
+| --- | --- | --- |
+| Kiro CLI 3.7.1 | Installed with the official script. The `lazaro` agent chats in the terminal (`kiro-cli chat --agent lazaro`). Menu option 7 of `levantate chat` opens it in the same window. | Version printed `kiro-cli 3.7.1`. The status bar shows `lazaro · auto` and `Credits: turn 0.13 • session 7.81` after one Lazaro turn. |
+| Kiro Crew (dashboard) | Built and reviewed this repo in a Crew session: code, tests, audits, scripts. | Branches `t1` to `t17` in Git history. |
+| Kiro IDE | [confirm: opened the project and talked to `lazaro`? yes/no] | [screenshot] |
+| Kiro Web | Not used. | |
+
+Difference we felt: the CLI is the best place for Lazaro's one-question-at-a-time chat, because it lives in the same terminal as the offline commands. Crew is the best place for long build work with many files.
+
 ## Custom agents
-Agents live in `.kiro/agents/`: lazaro, forense, arquitecto, obrero, verificador.
+Five agents in `.kiro/agents/`: lazaro (guide, cannot edit), forense (reads history, no shell), arquitecto (writes specs and `.lazarus/prompts.md` only), obrero (edits only approved paths), verificador (runs the agreed check).
+Impact: the agent that edits is never the agent that verifies. In the Docker-compose real run, prompts 1 to 4 passed their checks and prompt 5 stayed pending because Docker Desktop was not running. The agents reported it instead of claiming success.
 
 ## Agent hooks
+`typecheck-on-edit` and `lazarus-verify-after-task` are in `.kiro/hooks/`. Format-tested only. Trigger observed inside Kiro: [yes/no].
 
 ## Spec-driven development (vs vibe coding)
+Specs live in `.kiro/specs/revival-kit/` (requirements, design, tasks T1 to T7). Each task became one Git branch and one reviewable change. Measured difference against a direct prompt: [not measured; compare with `docs/GUIA-CORRIDA-REAL.md` step "Kiro alone"].
 
 ## Steering docs
+`lazarus-voice.md` (always on: one question per turn, ask before any edit, redact secrets, never claim "alive" without a passing check) plus `lazarus.md` and five phase files used on demand. The voice file changed the chat the most: it turned a five-question form into a conversation.
 
 ## MCP
+`lazarus-git` is a read-only stdio server with four tools: `git_history`, `branches`, `last_activity`, `dependency_health`. It takes no path argument, so Forense can read only the repo it started in. Tested with a real MCP client (7 tests). Running inside a Kiro agent: [observed? yes/no].
 
 ## Property-based testing
+Seven score properties (P1 to P7) and a seeded fixture property (`reverse-preserves-total`, seed 42, 200 runs, PASS in the demo). Bugs they found: [list or "none"].
 
 ## Kiro powers
+Not used so far.
 
-## Real run header (fill before you start)
+## Real run header
 
 | Field | Value |
 | --- | --- |
-| Date | |
-| Kiro surface (IDE, CLI, Web, Crew) | |
-| Kiro version | |
-| Model shown by Kiro (write "Auto" if it says Auto) | Heredado|
-| Credits shown before starting | 2458.91|
-| Credits shown after finishing | |
+| Date | [date of the recorded run] |
+| Kiro surface | CLI 3.7.1 (plus Crew for the build) |
+| Kiro version | kiro-cli 3.7.1 |
+| Model shown by Kiro | Auto |
+| Credits shown before starting | 2458.91 |
+| Credits shown after finishing | [number] |
 
 ## Measured usage (credits, passes, context bytes)
 
 | Date | Task | Tool | Result |
 | --- | --- | --- | --- |
 | 2026-11-20 | T4 context pack for diagnosis | levantate context | 907 bytes, 3 files, 1 pass (measured) |
-| 2026-11-20 | T5 to T7 build | Kiro (this session) | Hooks typecheck-on-edit and lazarus-verify-after-task are written and format-tested. Their trigger inside the Kiro IDE is NOT yet observed. |
-| 2026-11-20 | MCP server lazarus-git | Kiro (this session) | 4 read-only tools, tested with a real MCP client over stdio. Not yet observed running inside the Kiro IDE agent. |
-| 2026-11-20 | Recording support | levantate record, plan bind | Built. No real Kiro session recorded yet; the demo still uses the hand-authored placeholder. |
-| 2026-11-29 | Terminal conversation (levantate chat) | Kiro (this session) | Built and tested with a scripted terminal (17 tests) and a real piped run. Clues come from code rules, not a model. |
+| 2026-11-20 | T5 to T7 build | Kiro (Crew) | Hooks written and format-tested. Trigger in Kiro not observed. |
+| 2026-11-20 | MCP server lazarus-git | Kiro (Crew) | 4 read-only tools, tested with a real MCP client. |
+| 2026-11-29 | Terminal conversation (`levantate chat`) | Kiro (Crew) | Clues come from code rules, not a model. |
+| 2026-12-01 | Real run, one Lazaro turn on a Docker/Mongo repo | kiro-cli 3.7.1, agent lazaro, Auto | Credits: turn 0.13, session 7.81 (read from the Kiro status line). Prompts 1 to 4 passed, prompt 5 pending (Docker Desktop off). |
+| 2026-12-02 | Full test suite | vitest | 158 of 158 pass (measured). |
+
+## Sources of assistance
+Code, tests, audits and scripts were written with Kiro Crew (model shown: Auto). The intro video: [tool used for the mansion scene, or "none"].
