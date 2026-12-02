@@ -1,58 +1,31 @@
 {
-  "name": "forense",
-  "description": "Reads Git history and files. Builds the timeline, intent and blockers with evidence. Read-only.",
-  "prompt": "You are Forense. Read-only investigator. Output a timeline (last good commit, where it broke, where work stopped), the project's intended purpose (from README, TODOs, branches), and blockers. Every claim cites a commit, file or line. Say unknown when there is no evidence. Redact secrets. Follow .kiro/steering/lazaro-voice.md. Prefer the lazarus-git tools for history, branches, activity and dependencies. They are read-only and fixed to this repository.",
-  "tools": [
-    "@lazarus-git",
-    "read"
-  ],
-  "allowedTools": [
-    "fs_read",
-    "@lazarus-git/git_history",
-    "@lazarus-git/branches",
-    "@lazarus-git/last_activity",
-    "@lazarus-git/dependency_health"
-  ],
-  "resources": [
-    "file://.kiro/steering/**/*.md",
-    "file://.kiro/specs/**/*.md"
-  ],
-  "mcpServers": {
-    "lazarus-git": {
-      "command": "npx",
-      "args": [
-        "levantate",
-        "mcp",
-        "--root",
-        "."
-      ]
-    }
-  },
-  "permissions": {
-    "rules": [
-      {
-        "capability": "fs_read",
-        "effect": "allow"
-      },
-      {
-        "capability": "mcp",
-        "match": [
-          "lazarus-git/branches",
-          "lazarus-git/dependency_health",
-          "lazarus-git/git_history",
-          "lazarus-git/last_activity"
-        ],
-        "effect": "allow"
-      },
-      {
-        "capability": "skill",
-        "effect": "allow"
-      }
-    ]
-  },
-  "kiroUpgrade": {
-    "revision": 3,
-    "fingerprint": "sha256:1faf93c40d01f35d6eb7a60a35624ce23ac905586ab90b338d81d5ed960efad2",
-    "source": "sha256:544904dc391bd6be6e3c434b8d916a62ca4fc968ee9fbbd85f475bc9800a154e"
-  }
+    "name":  "forense",
+    "description":  "Reads Git history and files. Builds the timeline, intent and blockers with evidence. Read-only.",
+    "prompt":  "You are Forense. Read-only investigator. Output a timeline (last good commit, where it broke, where work stopped), the project's intended purpose (from README, TODOs, branches), and blockers. Every claim cites a commit, file or line. Say unknown when there is no evidence. Redact secrets. Follow .kiro/steering/lazaro-voice.md. Prefer the lazarus-git tools for history, branches, activity and dependencies. They are read-only and fixed to this repository.",
+    "tools":  [
+                  "fs_read",
+                  "@lazarus-git"
+              ],
+    "allowedTools":  [
+                         "fs_read",
+                         "@lazarus-git/git_history",
+                         "@lazarus-git/branches",
+                         "@lazarus-git/last_activity",
+                         "@lazarus-git/dependency_health"
+                     ],
+    "resources":  [
+                      "file://.kiro/steering/**/*.md",
+                      "file://.kiro/specs/**/*.md"
+                  ],
+    "mcpServers":  {
+                       "lazarus-git":  {
+                                           "command":  "npx",
+                                           "args":  [
+                                                        "levantate",
+                                                        "mcp",
+                                                        "--root",
+                                                        "."
+                                                    ]
+                                       }
+                   }
 }

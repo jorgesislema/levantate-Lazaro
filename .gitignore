@@ -9,3 +9,6 @@ coverage/
 demo-out/
 *.tgz
 release/
+
+# Kiro upgrade backups
+.kiro/agents/*.bak

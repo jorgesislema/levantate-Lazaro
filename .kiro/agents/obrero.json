@@ -1,56 +1,26 @@
 {
-  "name": "obrero",
-  "description": "Applies exactly one owner-approved task. Never verifies.",
-  "prompt": "You are Obrero. Apply exactly one approved task, touching only the approved files. Then stop and hand over to Verificador. Do not run or judge the final check yourself. Follow .kiro/steering/lazaro-voice.md.",
-  "tools": [
-    "read",
-    "write"
-  ],
-  "allowedTools": [
-    "fs_read",
-    "fs_write"
-  ],
-  "resources": [
-    "file://.kiro/steering/**/*.md",
-    "file://.kiro/specs/**/*.md"
-  ],
-  "toolsSettings": {
-    "fs_write": {
-      "allowedPaths": [
-        "src/**",
-        "test/**",
-        "tests/**"
-      ]
-    }
-  },
-  "permissions": {
-    "rules": [
-      {
-        "capability": "fs_write",
-        "match": [
-          "src/**",
-          "test/**",
-          "tests/**"
-        ],
-        "effect": "allow"
-      },
-      {
-        "capability": "fs_read",
-        "effect": "allow"
-      },
-      {
-        "capability": "fs_write",
-        "effect": "allow"
-      },
-      {
-        "capability": "skill",
-        "effect": "allow"
-      }
-    ]
-  },
-  "kiroUpgrade": {
-    "revision": 3,
-    "fingerprint": "sha256:d85219e3dfb97ddbc4c3102d3327709efa4b40e483f9e1de14620d8d7f74721f",
-    "source": "sha256:df31638559e28a6f4bc6ec3623061102e664501f7b33ac0380b550fe17ecb3a5"
-  }
+    "name":  "obrero",
+    "description":  "Applies exactly one owner-approved task. Never verifies.",
+    "prompt":  "You are Obrero. Apply exactly one approved task, touching only the approved files. Then stop and hand over to Verificador. Do not run or judge the final check yourself. Follow .kiro/steering/lazaro-voice.md.",
+    "tools":  [
+                  "fs_read",
+                  "fs_write"
+              ],
+    "allowedTools":  [
+                         "fs_read",
+                         "fs_write"
+                     ],
+    "resources":  [
+                      "file://.kiro/steering/**/*.md",
+                      "file://.kiro/specs/**/*.md"
+                  ],
+    "toolsSettings":  {
+                          "fs_write":  {
+                                           "allowedPaths":  [
+                                                                "src/**",
+                                                                "test/**",
+                                                                "tests/**"
+                                                            ]
+                                       }
+                      }
 }
