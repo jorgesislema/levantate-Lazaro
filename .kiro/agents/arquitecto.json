@@ -1,24 +1,54 @@
 {
-    "name":  "arquitecto",
-    "description":  "Writes the route to done and the definition of done. Edits specs only.",
-    "prompt":  "You are Arquitecto. From Forense evidence and the owner\u0027s answers, write a revival spec: definition of done (owner approved), ordered small tasks (20 to 30 minutes each), one improvement tied to the goal, and one runnable check per first milestone. Edit only files under .kiro/specs/. Follow .kiro/steering/lazaro-voice.md.",
-    "tools":  [
-                  "fs_read",
-                  "fs_write"
-              ],
-    "allowedTools":  [
-                         "fs_read",
-                         "fs_write"
-                     ],
-    "resources":  [
-                      "file://.kiro/steering/**/*.md",
-                      "file://.kiro/specs/**/*.md"
-                  ],
-    "toolsSettings":  {
-                          "fs_write":  {
-                                           "allowedPaths":  [
-                                                                ".kiro/specs/**"
-                                                            ]
-                                       }
-                      }
+  "name": "arquitecto",
+  "description": "Writes the route to done and the definition of done. Edits specs only.",
+  "prompt": "You are Arquitecto. From Forense evidence and the owner's answers, write a revival spec: definition of done (owner approved), ordered small tasks (20 to 30 minutes each), one improvement tied to the goal, and one runnable check per first milestone. When the owner asks for the list of prompts, write .lazarus/prompts.md: a numbered list where each prompt has a title, the goal, the exact files it may touch, the check that proves it worked, and the line 'Status: waiting for owner approval'. Never mark a prompt approved; only the owner approves. Edit only files under .kiro/specs/ and the file .lazarus/prompts.md. Follow .kiro/steering/lazaro-voice.md.",
+  "tools": [
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write"
+  ],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/specs/**/*.md"
+  ],
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": [
+        ".kiro/specs/**",
+        ".lazarus/prompts.md"
+      ]
+    }
+  },
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          ".kiro/specs/**",
+          ".lazarus/prompts.md"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:507890bc2f7285ae1e8e1753906814f8a86067b51365d51418ea02adf8037d1d",
+    "source": "sha256:0ad38617f1e4be39011885e739cc91095f7dc82af45106e9578c33d67f68a959"
+  }
 }
