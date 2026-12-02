@@ -15,7 +15,7 @@ Difference we felt: the CLI is the best place for Lazaro's one-question-at-a-tim
 
 ## Custom agents
 Five agents in `.kiro/agents/`: lazaro (guide, cannot edit), forense (reads history, no shell), arquitecto (writes specs and `.lazarus/prompts.md` only), obrero (edits only approved paths), verificador (runs the agreed check).
-Impact: the agent that edits is never the agent that verifies. Real run on a real abandoned 2024 repo (a Docker usage guide the owner never finished): Arquitecto wrote 9 prompts and the owner approved them. Prompts 1 to 4 passed their checks. The run did not finish all 9: the repo's Docker commands are written examples, so the owner told the agents not to create containers, and the agents left the start-up prompt pending instead of claiming success. [status of prompts 5 to 9]
+Impact: the agent that edits is never the agent that verifies. Real run on a real abandoned 2024 repo (a Docker usage guide the owner never finished): Arquitecto wrote 9 prompts and the owner approved them. All 9 prompts were completed and each one passed its own check (owner's report). The repo's Docker commands are written examples, so the owner told the agents not to create containers, and the checks read the text instead of starting anything. At one mid-run screenshot, prompt 5 was still pending and the agent said so instead of claiming success.
 
 ## Agent hooks
 `typecheck-on-edit` and `lazarus-verify-after-task` are in `.kiro/hooks/`. Format-tested only. Trigger observed inside Kiro: [yes/no].
@@ -54,7 +54,7 @@ Not used so far.
 | 2026-11-20 | T5 to T7 build | Kiro (Crew) | Hooks written and format-tested. Trigger in Kiro not observed. |
 | 2026-11-20 | MCP server lazarus-git | Kiro (Crew) | 4 read-only tools, tested with a real MCP client. |
 | 2026-11-29 | Terminal conversation (`levantate chat`) | Kiro (Crew) | Clues come from code rules, not a model. |
-| [date] | Real run on a real abandoned 2024 repo (Docker usage guide, never finished) | kiro-cli 3.7.1, agent lazaro, Auto | Credits at the last turn shown: turn 0.13, session 7.81. 9 prompts approved. Prompts 1 to 4 passed; the run did not finish all 9 (owner chose no containers, the commands are examples). [status of prompts 5 to 9, credits after finishing, minutes] |
+| [date] | Real run on a real abandoned 2024 repo (Docker usage guide, never finished) | kiro-cli 3.7.1, agent lazaro, Auto | Credits at the last turn shown: turn 0.13, session 7.81. 9 prompts approved, 9 completed, each with a passing check (owner's report; no containers created, by owner choice). [credits after finishing, minutes] |
 | 2026-12-02 | Full test suite | vitest | 158 of 158 pass (measured). |
 
 ## Sources of assistance
