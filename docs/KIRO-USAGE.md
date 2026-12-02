@@ -6,7 +6,7 @@ Every line below is backed by something observed. A bracket [ ] means "not measu
 
 | Surface | What we did there | Observed |
 | --- | --- | --- |
-| Kiro CLI 3.7.1 | Installed with the official script. The `lazaro` agent chats in the terminal (`kiro-cli chat --agent lazaro`). Menu option 7 of `levantate chat` opens it in the same window. | Version printed `kiro-cli 3.7.1`. The status bar shows `lazaro · auto` and `Credits: turn 0.13 • session 7.81` after one Lazaro turn. |
+| Kiro CLI 3.7.1 | Installed with the official script. The `lazaro` agent chats in the terminal (`kiro-cli chat --agent lazaro`). Menu option 7 of `levantate chat` opens it in the same window. | Version printed `kiro-cli 3.7.1`. The status bar shows the agent `lazaro` and model `auto`. |
 | Kiro Crew (dashboard) | Built and reviewed this repo in a Crew session: code, tests, audits, scripts. | Branches `t1` to `t17` in Git history. |
 | Kiro IDE | [confirm: opened the project and talked to `lazaro`? yes/no] | [screenshot] |
 | Kiro Web | Not used. | |
@@ -15,7 +15,7 @@ Difference we felt: the CLI is the best place for Lazaro's one-question-at-a-tim
 
 ## Custom agents
 Five agents in `.kiro/agents/`: lazaro (guide, cannot edit), forense (reads history, no shell), arquitecto (writes specs and `.lazarus/prompts.md` only), obrero (edits only approved paths), verificador (runs the agreed check).
-Impact: the agent that edits is never the agent that verifies. In the Docker-compose real run, prompts 1 to 4 passed their checks and prompt 5 stayed pending because Docker Desktop was not running. The agents reported it instead of claiming success.
+Impact: the agent that edits is never the agent that verifies. Result in the recorded run on `fixtures/gastos-app`: [passes, failures, minutes].
 
 ## Agent hooks
 `typecheck-on-edit` and `lazarus-verify-after-task` are in `.kiro/hooks/`. Format-tested only. Trigger observed inside Kiro: [yes/no].
@@ -54,7 +54,7 @@ Not used so far.
 | 2026-11-20 | T5 to T7 build | Kiro (Crew) | Hooks written and format-tested. Trigger in Kiro not observed. |
 | 2026-11-20 | MCP server lazarus-git | Kiro (Crew) | 4 read-only tools, tested with a real MCP client. |
 | 2026-11-29 | Terminal conversation (`levantate chat`) | Kiro (Crew) | Clues come from code rules, not a model. |
-| 2026-12-01 | Real run, one Lazaro turn on a Docker/Mongo repo | kiro-cli 3.7.1, agent lazaro, Auto | Credits: turn 0.13, session 7.81 (read from the Kiro status line). Prompts 1 to 4 passed, prompt 5 pending (Docker Desktop off). |
+| [date] | Real run on `fixtures/gastos-app` | kiro-cli 3.7.1, agent lazaro, Auto | [credits used, prompts passed, minutes] |
 | 2026-12-02 | Full test suite | vitest | 158 of 158 pass (measured). |
 
 ## Sources of assistance
