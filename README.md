@@ -2,6 +2,8 @@
 
 *Arise, Lazarus: resurrect your dead repos.*
 
+**Demo video (under 3 minutes): https://youtu.be/4dD1EjqI0AY**
+
 Every developer has a repo they abandoned. Time, money or knowledge ran out. Lázaro reads the Git history, recovers what the project was meant to be, fixes the first blocker, and **proves the fix with the same check that failed before**.
 
 **Kiroween 2026 category:** Resurrection. We revive abandoned code and obsolete tech (the demo brings a Node 12 app back to life on current Node).
@@ -39,7 +41,16 @@ Then open `demo-out/report.html`. The demo runs seven steps:
 
 Stored Kiro outputs are labeled replay. Every check runs live.
 
-From a source checkout: `npm install && npm run smoke`.
+No release download needed. From a fresh clone (one command per line on Windows PowerShell 5, which does not accept `&&`):
+
+```bash
+git clone https://github.com/jorgesislema/levantate-Lazaro.git
+cd levantate-Lazaro
+npm install
+npm run smoke
+```
+
+Then open `demo-out/report.html`. `npm run smoke` builds the project and runs the same offline demo.
 
 ## How it works
 

@@ -14,7 +14,7 @@ Levántate Lázaro recovers a stalled repo in four moves: scan Git history offli
 ## How we built it with Kiro
 Answer each topic with what actually happened. Source notes: `docs/KIRO-USAGE.md`.
 - Kiro IDE, CLI, Web, Crew: we built the project in Kiro Crew and run the agents in Kiro CLI 3.7.1, where Lazaro chats in the same terminal as the offline commands. [IDE: yes/no]. Web: not used. Details in `docs/KIRO-USAGE.md`.
-- Custom agents: five agents in `.kiro/agents/` (guide, forense, arquitecto, obrero, verificador). The agent that edits is never the one that verifies. In a real run on a Docker/Mongo repo, prompts 1 to 4 passed and prompt 5 was reported as pending, not faked.
+- Custom agents: five agents in `.kiro/agents/` (guide, forense, arquitecto, obrero, verificador). The agent that edits is never the one that verifies. In a real run on an abandoned 2024 repo (a Docker usage guide), the owner approved 9 prompts and all 9 were completed, each one passing its own check. The owner told the agents not to create containers, because the repo's commands are written examples, so the checks read the text. When a prompt could not be verified mid-run, the agent reported it as pending instead of faking success.
 - Agent hooks: `typecheck-on-edit` and `lazarus-verify-after-task`. [Trigger observed in the IDE? yes/no]
 - Spec-driven development: specs in `.kiro/specs/revival-kit/`, tasks T1-T7. [Spec vs vibe coding: measured difference]
 - Steering: always-on `lazarus.md` and `lazaro-voice.md`, manual phase prompts. The voice file made the biggest difference: one question per turn, ask before any edit, and never say "alive" without a passing check.
