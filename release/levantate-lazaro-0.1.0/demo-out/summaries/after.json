@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "label": "gastos-app (after)",
+  "snapshotId": "2d7fac452cde5906",
+  "snapshotAt": "2026-11-20T00:00:00.000Z",
+  "exportedAt": "2026-11-20T00:00:00.000Z",
+  "goal": "Track expenses in integer cents, show a correct total, export a monthly PDF and run on Node.",
+  "blocker": "The legacy startup path was written for Node 12 and fails on current Node. The total math itself is separate and correct.",
+  "nextAction": "Review the change, then approve the next task.",
+  "improvement": "Fix the startup path first, then pin the two loose dependencies.",
+  "evidenceRefs": [
+    "E4",
+    "E5"
+  ],
+  "check": {
+    "status": "verified",
+    "asOf": "2026-11-20T00:00:00.000Z"
+  }
+}
