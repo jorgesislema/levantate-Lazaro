@@ -6,3 +6,9 @@ coverage/
 .env
 # NOTE: never ignore .kiro/ (required by Kiroween rules)
 .lazarus/
+demo-out/
+*.tgz
+release/
+
+# Kiro upgrade backups
+.kiro/agents/*.bak
