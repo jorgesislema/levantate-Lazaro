@@ -1,0 +1,12 @@
+Requirements: Node 24 or newer, Git.
+
+Talk to Lazaro (it asks for your project):
+
+  node dist/levantate.mjs
+
+Or run the offline demo:
+
+  node dist/levantate.mjs demo --out demo-out
+
+Then open demo-out/report.html in a browser.
+No network, no API key, no Kiro credits.

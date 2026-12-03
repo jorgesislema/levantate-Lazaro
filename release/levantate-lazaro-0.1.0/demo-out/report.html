@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levántate Lázaro: gastos-app</title><style>
+:root{--bg:#120f1a;--card:#1c1727;--line:#2b2540;--text:#eae6f2;--mute:#a79fba;--accent:#b794f6;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:30px;margin:4px 0 0}h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:36px 0 12px}
+.meta{color:var(--mute);font-size:13px;text-align:right}
+.lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.card p{margin:0}.pending{color:var(--mute);font-style:italic}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--line)}
+.verified{background:#14532d;color:#bbf7d0}.failed,.blocked,.timed_out{background:#7f1d1d;color:#fecaca}.stale,.not_run,.not_selected{background:#3f3a52;color:#d8d2e6}.passed{background:#14532d;color:#bbf7d0}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#b794f6)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--line);padding:1px 6px;border-radius:6px}
+a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media print{:root{--bg:#fff;--card:#fff;--line:#ddd;--text:#111;--mute:#555;--accent:#5b21b6}.card{break-inside:avoid}}
+</style></head><body><main>
+<header><div><div class="brand">Levántate Lázaro</div><h1>gastos-app</h1></div>
+<div class="meta">Snapshot as of 2026-11-20<br>Case <code>2d7fac452cde5906</code></div></header>
+
+<section class="lead" aria-label="Summary">
+ <div class="card"><h3>Goal</h3><p>Track expenses in integer cents, show a correct total, export a monthly PDF and run on Node.</p></div>
+ <div class="card"><h3>First blocker</h3><p>The legacy startup path was written for Node 12 and fails on current Node. The total math itself is separate and correct.</p><p><a href="#E4">E4</a> <a href="#E5">E5</a></p></div>
+ <div class="card"><h3>Next action</h3><p>Review the change, then approve the next task.</p></div>
+ <div class="card"><h3>One improvement</h3><p>Fix the startup path first, then pin the two loose dependencies.</p><p class="pending">A reproducible first milestone on the supported runtime. (about 20 min)</p></div>
+ <div class="card"><h3>Verification</h3><p><span class="badge verified">verified</span></p>
+  <p class="pending">expected baseline failure, then the same check passes</p>
+  <p>Property check: <span class="badge passed">passed</span> PASS property=reverse-preserves-total seed=42 runs=200</p>
+  <p class="pending">Baseline failure: FAIL expected=total_cents=4250 exit=1 signature=TypeError: util.isString is not a function</p></div>
+ <div class="card"><h3>Vitality</h3><p><b>23</b> / 75 (provisional)</p>
+  <div class="bar" role="img" aria-label="Vitality 31 percent"><i style="width:31%"></i></div>
+  <p class="pending">gap: some promises are unclassified</p></div>
+</section>
+<h2>Promises in the README</h2><table><thead><tr><th>Promise</th><th>Status</th><th>Evidence</th></tr></thead><tbody><tr><td>Add expenses in cents and get a correct total.</td><td><span class="badge">fulfilled</span></td><td><a href="#E1">E1</a></td></tr><tr><td>Export a monthly report as PDF.</td><td><span class="badge">unknown</span></td><td><a href="#E2">E2</a></td></tr><tr><td>Show expenses with readable dates.</td><td><span class="badge">missing</span></td><td><a href="#E5">E5</a></td></tr><tr><td>Works on Node 12.</td><td><span class="badge">unknown</span></td><td><a href="#E4">E4</a></td></tr></tbody></table>
+<h2>Review signals</h2><table><thead><tr><th>Signal</th><th>Uncertainty</th><th>Review action</th><th>Evidence</th></tr></thead><tbody><tr><td><b>quality</b>: A fake key is committed in an example env file.</td><td>The value looks like a template, not a live key.</td><td>Confirm it is a placeholder and keep it out of real configuration.</td><td><a href="#E6">E6</a></td></tr></tbody></table>
+<h2>Evidence</h2><table><thead><tr><th>ID</th><th>Where</th><th>Kind</th><th>Excerpt (redacted)</th></tr></thead><tbody><tr id="E1"><td>E1</td><td><code>README.md:9</code></td><td>promise</td><td>Add expenses in cents and get a correct total.</td></tr><tr id="E2"><td>E2</td><td><code>README.md:10</code></td><td>promise</td><td>Export a monthly report as PDF.</td></tr><tr id="E3"><td>E3</td><td><code>README.md:11</code></td><td>promise</td><td>Show expenses with readable dates.</td></tr><tr id="E4"><td>E4</td><td><code>README.md:12</code></td><td>promise</td><td>Works on Node 12.</td></tr><tr id="E5"><td>E5</td><td><code>src/legacy-entry.js:8</code></td><td>todo</td><td>// FIXME: timestamps are stored in seconds but the UI treats them as millisecon…</td></tr><tr id="E6"><td>E6</td><td><code>.env.example:1</code></td><td>secret-lead</td><td>API_KEY=[REDACTED]</td></tr><tr id="E7"><td>E7</td><td><code>c4e101f4b885</code></td><td>commit</td><td></td></tr></tbody></table>
+<h2>Code map</h2><table><thead><tr><th>Directory</th><th>Files</th></tr></thead><tbody><tr><td><code>.</code></td><td>4</td></tr><tr><td><code>check</code></td><td>2</td></tr><tr><td><code>src</code></td><td>2</td></tr><tr><td><code>data</code></td><td>1</td></tr></tbody></table><p>Entrypoints: <code>src/legacy-entry.js</code></p>
+<h2>Coverage and provenance</h2><table><tbody>
+<tr><th>Snapshot</th><td><code>c4e101f4b885</code> on main, 0 uncommitted file(s)</td></tr>
+<tr><th>Scanned</th><td>2026-11-20T00:00:00.000Z</td></tr>
+<tr><th>Last commit</th><td>2024-03-12T12:00:00Z (982 days before the scan)</td></tr>
+<tr><th>Coverage</th><td>9 of 9 files read, 4 commits (ok); skipped: 0 symlink, 0 oversized, 0 binary; omitted evidence: 0</td></tr>
+<tr><th>Dependencies</th><td>node 12.x; lockfile: no; unpinned: express, pdfkit; advisories: not_scanned</td></tr>
+<tr><th>Case</th><td><code>2d7fac452cde5906</code></td></tr></tbody></table>
+<footer>Generated locally. No network calls, no model calls. Scores guide priorities; they are not a verdict. Text is redacted before it is shown.</footer>
+</main></body></html>
